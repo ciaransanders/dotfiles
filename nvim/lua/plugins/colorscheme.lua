@@ -8,6 +8,7 @@ return {
         floats = "transparent",
       },
       overrides = {
+        ["@markup.raw.rst"] = { fg = "#8ec07c", bg = "#1D2021" },
         TreesitterContextBottom = { underline = true, sp = "#665c54" },
         TreesitterContextLineNumberBottom = { underline = true, sp = "#665c54" },
         IlluminatedWordText = { underline = true },
