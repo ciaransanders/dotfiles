@@ -9,7 +9,9 @@
     "ext/workspaces"
   ],
   "modules-center": [
-    "clock"
+    "clock#spacer",
+    "clock",
+    "clock#utc"
   ],
   "modules-right": [
     "mpris",
@@ -65,6 +67,18 @@
   "clock": {
     "format": "{:%H:%M}",
     "format-alt": "{:%A - %B %d, %Y}",
+    "tooltip": false
+  },
+  "clock#spacer": {
+    // Invisible copy of clock#utc on the left so the local clock stays dead center (the font is monospace, so widths always match)
+    "timezone": "Etc/UTC",
+    "format": "{:%H:%M} UTC",
+    "tooltip": false
+  },
+  "clock#utc": {
+    // Second clock pinned to UTC (the module id stays "clock", "utc" becomes its CSS class)
+    "timezone": "Etc/UTC",
+    "format": "{:%H:%M} UTC",
     "tooltip": false
   },
   "custom/dunst": {

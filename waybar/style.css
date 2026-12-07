@@ -76,6 +76,18 @@ window#waybar.hidden {
   color: #ebdbb2;
 }
 
+/* UTC clock sits right after the local one, dimmed so local time stays the focus */
+#clock.utc {
+  margin-left: 0px;
+  color: #a89984;
+}
+
+/* Mirrors #clock.utc's width and margins on the other side, but invisible */
+#clock.spacer {
+  margin-right: 0px;
+  color: transparent;
+}
+
 #custom-dunst {
   margin: 0px 14px 0px 14px;
   transition: none;
