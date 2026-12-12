@@ -18,6 +18,8 @@ return {
           -- The parser can't read paths with spaces, so keep the absolute path in a plain link
           template = "[Image]($FILE_PATH)",
           use_absolute_path = true,
+          -- Stay in normal mode after pasting (img-clip enters insert mode by default)
+          insert_mode_after_paste = false,
         },
       },
     },
