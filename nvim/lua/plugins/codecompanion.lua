@@ -58,12 +58,19 @@ return {
           claude_code = function()
             return require("codecompanion.adapters").extend("claude_code", {
               env = {
-                CLAUDE_CODE_OAUTH_TOKEN = "CLAUDE_CODE_PRO_SUBSCRIPTION_AUTH_TOKEN",
+                -- Pass no OAuth token, so codecompanion falls back to the agent's
+                -- own authentication: the login Claude Code stores in ~/.claude/
+                -- via /login. Returning "" (rather than deleting this key) stops
+                -- the plugin default from picking up a stray CLAUDE_CODE_OAUTH_TOKEN
+                -- from the shell.
+                CLAUDE_CODE_OAUTH_TOKEN = function()
+                  return ""
+                end,
                 -- The spawned process inherits Neovim's env, which includes
                 -- ANTHROPIC_API_KEY (needed by the `anthropic` HTTP adapter). If
                 -- left set, Claude Code reports apiKeySource=ANTHROPIC_API_KEY
                 -- and can bill API credits. Blank it for THIS subprocess only so
-                -- auth is purely the OAuth token -> Pro subscription.
+                -- auth comes purely from the Claude Code login.
                 ANTHROPIC_API_KEY = function()
                   return ""
                 end,
