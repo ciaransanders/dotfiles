@@ -16,7 +16,13 @@ return {
           dir_path = vim.fn.stdpath("cache") .. "/codecompanion/images",
           prompt_for_file_name = false,
           -- The parser can't read paths with spaces, so keep the absolute path in a plain link
-          template = "[Image]($FILE_PATH)",
+          -- img-clip always pastes its template on a new line, so insert the link at the cursor here
+          -- and return an empty template, which tells img-clip there is nothing left to paste
+          template = function(args)
+            local after_cursor = vim.api.nvim_get_mode().mode:sub(1, 1) ~= "i"
+            vim.api.nvim_put({ "[Image](" .. args.file_path .. ")" }, "c", after_cursor, true)
+            return ""
+          end,
           use_absolute_path = true,
           -- Stay in normal mode after pasting (img-clip enters insert mode by default)
           insert_mode_after_paste = false,
